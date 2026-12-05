@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভ জন্মদিন, রিমি! • Special Surprise ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Refined Google Fonts: Hind Siliguri & Galada (Bengali), Playfair Display & Quicksand (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* =========================================================
+       BOUTIQUE PASTEL PINK & CREAM SCRAPBOOK THEME
+       ========================================================= */
+    :root {
+      --pink-primary: #ec4899;
+      --pink-soft: #fce7f3;
+      --cream-paper: #fffdf9;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Hind Siliguri', sans-serif;
+      background-color: #fff6f9;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(251, 207, 232, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(253, 230, 138, 0.32) 0%, transparent 45%),
+        linear-gradient(90deg, rgba(244, 114, 182, 0.11) 50%, transparent 50%),
+        linear-gradient(rgba(244, 114, 182, 0.11) 50%, transparent 50%);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      min-height: 100vh;
+      color: #5b233d;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-bn {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    .font-bn-script {
+      font-family: 'Galada', cursive;
+    }
+
+    .font-en-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Boutique Scalloped Lace & Paper Card */
+    .boutique-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 250, 252, 0.94) 100%);
+      border: 2px solid #fbcfe8;
+      box-shadow:
+        0 24px 50px -12px rgba(219, 39, 119, 0.18),
+        0 0 0 6px rgba(255, 255, 255, 0.65),
+        inset 0 2px 10px rgba(255, 255, 255, 0.9);
+      position: relative;
+    }
+
+    /* Inner Stitched Lace Frame */
+    .lace-inner {
+      border: 1.5px dashed #f9a8d4;
+      border-radius: 1.75rem;
+    }
+
+    /* Spring Button & Interactive Transitions */
+    .spring-btn {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+    }
+    .spring-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .spring-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Drifting Cherry Blossom Petals & Sparkles */
+    @keyframes petalDrift {
+      0% {
+        transform: translateY(-10vh) translateX(0px) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% { opacity: 0.75; }
+      50% { transform: translateY(48vh) translateX(28px) rotate(180deg) scale(1); }
+      88% { opacity: 0.75; }
+      100% {
+        transform: translateY(108vh) translateX(-18px) rotate(360deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    .petal-floater {
+      position: fixed;
+      top: 0;
+      pointer-events: none;
+      z-index: 1;
+      animation: petalDrift linear infinite;
+    }
+
+    /* Gentle Floating & Sway Animations */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+    .float-anim {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes flowerSway {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50% { transform: rotate(4deg) translateY(-4px); }
+    }
+    .sway-flower {
+      animation: flowerSway 3.2s ease-in-out infinite;
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-5deg) scale(1.06); }
+      75% { transform: rotate(5deg) scale(1.06); }
+    }
+    .gift-card:hover .gift-svg {
+      animation: giftWiggle 0.6s ease-in-out;
+    }
+
+    /* Keypad Shake on Wrong PIN */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.36s ease-in-out;
+    }
+
+    /* Vinyl Turntable Spinning & Tonearm */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: spinVinyl 7s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    .tonearm {
+      transform-origin: 82% 18%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-26deg);
+    }
+    .tonearm-playing {
+      transform: rotate(2deg);
+    }
+
+    /* Audio Waveform Animation */
+    @keyframes wavePulse {
+      0%, 100% { height: 5px; }
+      50% { height: 20px; }
+    }
+    .wave-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #ec4899, #fb7185);
+      transition: height 0.2s ease;
+    }
+    .wave-playing .wave-bar {
+      animation: wavePulse 0.8s ease-in-out infinite;
+    }
+
+    /* Candle Flame & Smoke Animation */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.12, 0.92) rotate(3deg); opacity: 1; }
+    }
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flameFlicker 0.9s ease-in-out infinite;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.6); opacity: 0.85; }
+      100% { transform: translateY(-28px) scale(1.5); opacity: 0; }
+    }
+    .smoke-puff {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    /* Screen Pop-in Transition */
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .screen-enter {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen p-3 sm:p-6 pb-24 selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Ambient Cherry Blossom Petals & Sparkles Layer -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Non-blocking Kawaii Toast Notification -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+    <div class="bg-white/95 backdrop-blur-md border-2 border-pink-300 text-pink-700 px-5 py-2 rounded-full shadow-lg text-sm font-semibold flex items-center gap-2 font-bn">
+      <span id="toast-icon">🌸</span>
+      <span id="toast-text">Welcome!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: AESTHETIC SECRET PASSCODE LOCK SCREEN
+       ========================================================= -->
+  <section id="screen-lock" class="screen-enter boutique-card w-full max-w-3xl rounded-[2.4rem] p-4 sm:p-6 relative z-10">
+    <div class="lace-inner p-4 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-7 items-center">
+
+      <!-- Left Side: Ornate Scalloped Star Polaroid Frame with Rimi's Photo -->
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="relative float-anim">
+          <!-- Scalloped Star Polaroid Card -->
+          <div class="bg-white p-3.5 pb-5 rounded-[2rem] border-2 border-pink-200 shadow-xl shadow-pink-200/60 rotate-[-2deg] hover:rotate-0 transition-transform duration-500">
+            <div class="relative w-48 h-48 sm:w-52 sm:h-52 mx-auto">
+              <svg viewBox="0 0 240 240" class="w-full h-full overflow-visible drop-shadow-md">
+                <defs>
+                  <!-- 8-Petal Scalloped Star / Flower Clip Path -->
+                  <clipPath id="scallopStarClip">
+                    <path d="M120 10 C138 10, 145 36, 162 43 C179 50, 202 36, 214 49 C226 62, 212 85, 219 102 C226 119, 250 126, 230 144 C222 160, 226 184, 213 197 C200 210, 177 196, 160 203 C143 210, 136 232, 118 232 C100 232, 93 210, 76 203 C59 196, 36 210, 23 197 C10 184, 24 161, 17 144 C10 127, 10 113, 17 96 C24 79, 10 56, 23 43 C36 30, 59 44, 76 37 C93 30, 102 10, 120 10 Z" />
+                  </clipPath>
+                </defs>
+                <!-- Soft Pink Scalloped Outer Frame -->
+                <circle cx="120" cy="120" r="110" fill="#fce7f3" stroke="#f472b6" stroke-width="5" stroke-dasharray="10 6" />
+                <circle cx="120" cy="120" r="100" fill="#ffffff" stroke="#fbcfe8" stroke-width="4" />
+                <!-- Rimi's Photo Embedded Cleanly -->
+                <image
+                  href="1000126182_2.jpg"
+                  x="22"
+                  y="22"
+                  width="196"
+                  height="196"
+                  preserveAspectRatio="xMidYMin slice"
+                  clip-path="circle(96px at 120px 120px)"
+                />
+              </svg>
+            </div>
+
+            <!-- Polaroid Bottom Caption -->
+            <div class="mt-2.5 flex items-center justify-center gap-1.5">
+              <span class="text-sm">🎀</span>
+              <span class="font-en-serif italic font-bold text-pink-600 text-base">For Rimi ✨</span>
+              <span class="text-sm">🎀</span>
+            </div>
+          </div>
+
+          <!-- Cute Sticker Accents -->
+          <span class="absolute -top-3 -left-2 text-2xl drop-shadow-sm">👑</span>
+          <span class="absolute top-6 -right-3 text-xl animate-pulse">✨</span>
+          <span class="absolute -bottom-2 -right-2 text-2xl">🌸</span>
+          <span class="absolute bottom-8 -left-3 text-lg">💖</span>
+        </div>
+
+        <div class="space-y-0.5 pt-1">
+          <h2 class="font-bn-script text-2xl sm:text-3xl text-pink-600">
+            শুভ জন্মদিন, রিমি
+          </h2>
+          <p class="font-en-serif italic text-xs sm:text-sm text-pink-500">
+            A handcrafted little world just for you
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Side: Tactile Glassmorphic Secret Keypad -->
+      <div id="keypad-container" class="flex flex-col items-center bg-gradient-to-b from-pink-50/90 to-rose-50/70 backdrop-blur-sm rounded-[2rem] p-5 sm:p-6 border-2 border-pink-200/80 shadow-inner">
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pink-400 mb-1">
+          Private Keepsake
+        </span>
+        <h1 class="font-en-serif font-bold text-xl sm:text-2xl text-pink-700 mb-4 text-center">
+          ENTER SECRET CODE
+        </h1>
+
+        <!-- 4 Glowing Heart/Star PIN Dots -->
+        <div class="flex items-center gap-3.5 mb-5" id="pin-dots" aria-label="পাসকোড ইন্ডিকেটর">
+          <div class="pin-dot w-10 h-10 rounded-2xl bg-white/90 border-2 border-pink-300 flex items-center justify-center text-pink-300 text-base transition-all duration-200 shadow-sm">
+            ♥
+          </div>
+          <div class="pin-dot w-10 h-10 rounded-2xl bg-white/90 border-2 border-pink-300 flex items-center justify-center text-pink-300 text-base transition-all duration-200 shadow-sm">
+            ♥
+          </div>
+          <div class="pin-dot w-10 h-10 rounded-2xl bg-white/90 border-2 border-pink-300 flex items-center justify-center text-pink-300 text-base transition-all duration-200 shadow-sm">
+            ♥
+          </div>
+          <div class="pin-dot w-10 h-10 rounded-2xl bg-white/90 border-2 border-pink-300 flex items-center justify-center text-pink-300 text-base transition-all duration-200 shadow-sm">
+            ♥
+          </div>
+        </div>
+
+        <!-- 3x4 Tactile Pastel-Pink Glassmorphic Keypad -->
+        <div class="grid grid-cols-3 gap-2.5 w-full max-w-[248px]">
+          <button type="button" onclick="pressDigit('1')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">1</button>
+          <button type="button" onclick="pressDigit('2')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">2</button>
+          <button type="button" onclick="pressDigit('3')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">3</button>
+          <button type="button" onclick="pressDigit('4')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">4</button>
+          <button type="button" onclick="pressDigit('5')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">5</button>
+          <button type="button" onclick="pressDigit('6')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">6</button>
+          <button type="button" onclick="pressDigit('7')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">7</button>
+          <button type="button" onclick="pressDigit('8')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">8</button>
+          <button type="button" onclick="pressDigit('9')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">9</button>
+
+          <!-- Clear All Button -->
+          <button type="button" onclick="resetAllPin()" title="সব মুছুন" class="spring-btn h-12 rounded-2xl bg-rose-100/90 hover:bg-rose-200 border border-rose-200 text-rose-600 font-bold text-xs uppercase tracking-wider shadow-sm cursor-pointer flex items-center justify-center">
+            CLR
+          </button>
+          <!-- Zero Button -->
+          <button type="button" onclick="pressDigit('0')" class="spring-btn h-12 rounded-2xl bg-white/90 hover:bg-pink-100 border border-pink-200 text-pink-700 font-bold text-lg shadow-sm cursor-pointer">0</button>
+          <!-- Backspace Button -->
+          <button type="button" onclick="backspacePin()" title="একটি মুছুন" class="spring-btn h-12 rounded-2xl bg-pink-100/90 hover:bg-pink-200 border border-pink-200 text-pink-600 font-bold text-base shadow-sm cursor-pointer flex items-center justify-center">
+            ⌫
+          </button>
+        </div>
+
+        <!-- Cute Hint Pill -->
+        <div class="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 border border-pink-200 shadow-sm text-xs font-semibold text-pink-600">
+          <span>Hint:</span>
+          <span class="font-bold tracking-widest text-pink-700">1234</span>
+          <span>💕</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       UNLOCKED EXPERIENCE WRAPPER (SHARED TOP HEADER + HUB/SLIDES)
+       ========================================================= -->
+  <div id="unlocked-experience" class="hidden w-full max-w-4xl relative z-10 space-y-4">
+
+    <!-- Persistent Boutique Top Header -->
+    <header class="bg-white/90 backdrop-blur-md border-2 border-pink-200 rounded-full px-3.5 py-2 shadow-md shadow-pink-200/40 flex items-center justify-between gap-2">
+      <!-- Left: Mini Circular Avatar + Greeting -->
+      <div class="flex items-center gap-2.5">
+        <img
+          src="1000126182_2.jpg"
+          onerror="this.onerror=null; this.src='https://placehold.co/100x100/fbcfe8/9d174d?text=R';"
+          alt="Rimi"
+          class="w-9 h-9 rounded-full object-cover object-top border-2 border-pink-400 shadow-sm"
+        />
+        <div class="text-left leading-tight">
+          <p class="font-bn font-bold text-sm sm:text-base text-pink-700">
+            Happy Birthday, রিমি! 🎂
+          </p>
+          <p class="text-[10px] text-pink-400 font-semibold hidden sm:block">
+            Wishing you a magical year ahead ✨
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Sound Toggle & Lock Screen Button -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="toggleAudio()"
+          id="header-sound-btn"
+          class="spring-btn px-3 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+        >
+          <span id="header-sound-icon">🎵</span>
+          <span id="header-sound-label" class="hidden sm:inline">Music On</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="lockScreenAgain()"
+          title="Lock Screen"
+          class="spring-btn px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-bold flex items-center gap-1 cursor-pointer"
+        >
+          <span>🔒</span>
+          <span class="hidden sm:inline">Lock</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         SCREEN 2: "YOU UNLOCKED SURPRISES ✨" HUB (3 GIFT BOXES)
+         ======================================================= -->
+    <section id="screen-hub" class="screen-enter boutique-card w-full rounded-[2.4rem] p-4 sm:p-6 text-center">
+      <div class="lace-inner p-5 sm:p-8">
+        <div class="space-y-1.5 mb-7">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold tracking-wider uppercase">
+            3 Special Chapters For You
+          </span>
+          <h2 class="font-en-serif font-bold text-2xl sm:text-4xl text-pink-600">
+            YOU UNLOCKED SURPRISES ✨
+          </h2>
+          <p class="font-bn text-sm sm:text-base text-pink-700/80">
+            প্রতিটি গিফট বক্সে ক্লিক করে তোমার সারপ্রাইজগুলো দেখে নাও 🎀
+          </p>
+        </div>
+
+        <!-- 3 Illustrated 3D-Style Pastel Gift Boxes -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-2xl mx-auto">
+
+          <!-- Gift Box 1 -->
+          <button type="button" onclick="openSlide(1)" class="gift-card spring-btn relative bg-gradient-to-b from-pink-50 to-white border-2 border-pink-200 hover:border-pink-400 rounded-3xl p-5 shadow-sm hover:shadow-xl flex flex-col items-center cursor-pointer">
+            <span id="badge-gift-1" class="hidden absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+              Opened ✓
+            </span>
+            <div class="w-28 h-28 flex items-center justify-center">
+              <!-- 3D-Style Pastel Pink Gift Box SVG -->
+              <svg viewBox="0 0 120 120" class="gift-svg w-24 h-24 drop-shadow">
+                <ellipse cx="60" cy="108" rx="34" ry="6" fill="#fbcfe8" opacity="0.7" />
+                <path d="M60 34 C40 12, 22 25, 45 39 Z" fill="#ec4899" />
+                <path d="M60 34 C80 12, 98 25, 75 39 Z" fill="#f472b6" />
+                <rect x="24" y="50" width="72" height="54" rx="10" fill="#fce7f3" stroke="#ec4899" stroke-width="2.5" />
+                <rect x="24" y="50" width="36" height="54" rx="10" fill="#fbcfe8" opacity="0.55" />
+                <rect x="19" y="35" width="82" height="16" rx="6" fill="#f9a8d4" stroke="#ec4899" stroke-width="2.5" />
+                <rect x="53" y="35" width="14" height="69" fill="#ec4899" />
+                <circle cx="42" cy="74" r="3" fill="#831843" />
+                <circle cx="78" cy="74" r="3" fill="#831843" />
+                <ellipse cx="37" cy="79" rx="4" ry="2" fill="#fb7185" />
+                <ellipse cx="83" cy="79" rx="4" ry="2" fill="#fb7185" />
+                <path d="M56 77 Q60 82 64 77" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="mt-2 font-bold text-pink-700 text-base">Chapter 01</span>
+            <span class="font-bn text-xs text-pink-500 font-semibold mt-0.5">ফুলের বাগান 🌷</span>
+          </button>
+
+          <!-- Gift Box 2 -->
+          <button type="button" onclick="openSlide(2)" class="gift-card spring-btn relative bg-gradient-to-b from-amber-50/80 to-white border-2 border-pink-200 hover:border-pink-400 rounded-3xl p-5 shadow-sm hover:shadow-xl flex flex-col items-center cursor-pointer">
+            <span id="badge-gift-2" class="hidden absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+              Opened ✓
+            </span>
+            <div class="w-28 h-28 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="gift-svg w-24 h-24 drop-shadow">
+                <ellipse cx="60" cy="108" rx="34" ry="6" fill="#fde68a" opacity="0.7" />
+                <path d="M60 34 C40 12, 22 25, 45 39 Z" fill="#f43f5e" />
+                <path d="M60 34 C80 12, 98 25, 75 39 Z" fill="#fb7185" />
+                <rect x="24" y="50" width="72" height="54" rx="10" fill="#fef3c7" stroke="#f43f5e" stroke-width="2.5" />
+                <rect x="24" y="50" width="36" height="54" rx="10" fill="#fde68a" opacity="0.55" />
+                <rect x="19" y="35" width="82" height="16" rx="6" fill="#fda4af" stroke="#f43f5e" stroke-width="2.5" />
+                <rect x="53" y="35" width="14" height="69" fill="#f43f5e" />
+                <circle cx="42" cy="74" r="3" fill="#831843" />
+                <circle cx="78" cy="74" r="3" fill="#831843" />
+                <ellipse cx="37" cy="79" rx="4" ry="2" fill="#fb7185" />
+                <ellipse cx="83" cy="79" rx="4" ry="2" fill="#fb7185" />
+                <path d="M56 77 Q60 82 64 77" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="mt-2 font-bold text-pink-700 text-base">Chapter 02</span>
+            <span class="font-bn text-xs text-pink-500 font-semibold mt-0.5">ভিনাইল মিউজিক 🎵</span>
+          </button>
+
+          <!-- Gift Box 3 -->
+          <button type="button" onclick="openSlide(3)" class="gift-card spring-btn relative bg-gradient-to-b from-purple-50/80 to-white border-2 border-pink-200 hover:border-pink-400 rounded-3xl p-5 shadow-sm hover:shadow-xl flex flex-col items-center cursor-pointer">
+            <span id="badge-gift-3" class="hidden absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+              Opened ✓
+            </span>
+            <div class="w-28 h-28 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="gift-svg w-24 h-24 drop-shadow">
+                <ellipse cx="60" cy="108" rx="34" ry="6" fill="#f5d0fe" opacity="0.7" />
+                <path d="M60 34 C40 12, 22 25, 45 39 Z" fill="#d946ef" />
+                <path d="M60 34 C80 12, 98 25, 75 39 Z" fill="#e879f9" />
+                <rect x="24" y="50" width="72" height="54" rx="10" fill="#fae8ff" stroke="#d946ef" stroke-width="2.5" />
+                <rect x="24" y="50" width="36" height="54" rx="10" fill="#f5d0fe" opacity="0.55" />
+                <rect x="19" y="35" width="82" height="16" rx="6" fill="#f0abfc" stroke="#d946ef" stroke-width="2.5" />
+                <rect x="53" y="35" width="14" height="69" fill="#d946ef" />
+                <circle cx="42" cy="74" r="3" fill="#831843" />
+                <circle cx="78" cy="74" r="3" fill="#831843" />
+                <ellipse cx="37" cy="79" rx="4" ry="2" fill="#f472b6" />
+                <ellipse cx="83" cy="79" rx="4" ry="2" fill="#f472b6" />
+                <path d="M56 77 Q60 82 64 77" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="mt-2 font-bold text-pink-700 text-base">Chapter 03</span>
+            <span class="font-bn text-xs text-pink-500 font-semibold mt-0.5">বিশেষ চিঠি ও কেক 💌</span>
+          </button>
+        </div>
+
+        <!-- Cute Bunny & Bear Mascot Footer Note -->
+        <div class="mt-7 flex items-center justify-center gap-2 text-xs font-bn text-pink-500">
+          <span>🐰</span>
+          <span>বক্সগুলোতে ক্লিক করো অথবা তীর চিহ্ন দিয়ে ঘুরিয়ে দেখো</span>
+          <span>🧸</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDES CAROUSEL VIEW (CHAPTERS 1, 2, 3)
+         ======================================================= -->
+    <div id="slides-wrapper" class="hidden space-y-3">
+      <div class="flex items-center justify-center gap-2 sm:gap-4">
+
+        <!-- Left Navigation Arrow -->
+        <button
+          type="button"
+          onclick="prevSlide()"
+          aria-label="Previous Chapter"
+          class="spring-btn shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-pink-100 border-2 border-pink-300 text-pink-600 font-bold text-xl shadow-md flex items-center justify-center cursor-pointer"
+        >
+          ‹
+        </button>
+
+        <!-- -----------------------------------------------------
+             SURPRISE 1: "Your Favorite Flowers" (ইন্টারঅ্যাক্টিভ ফুলের বাগান)
+             ----------------------------------------------------- -->
+        <section id="slide-1" class="hidden screen-enter boutique-card w-full rounded-[2.4rem] p-4 sm:p-6 text-center">
+          <div class="lace-inner p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-2">
+              <button type="button" onclick="backToHub()" class="spring-btn text-xs font-bold text-pink-600 bg-pink-100 hover:bg-pink-200 px-3 py-1 rounded-full cursor-pointer">
+                🎁 All Surprises
+              </button>
+              <span class="px-3 py-0.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold">
+                <span id="bloom-counter">0</span> / 6 Bloomed 🌸
+              </span>
+            </div>
+
+            <h2 class="font-en-serif font-bold text-2xl sm:text-3xl text-pink-600">
+              Your Favorite Flowers
+            </h2>
+            <p class="font-bn text-xs sm:text-sm text-pink-700/80 mt-0.5">
+              প্রতিটি ফুলে ক্লিক করে রিমির জন্য লুকানো শুভকামনাগুলো পড়ো ✨
+            </p>
+
+            <!-- Interactive Garden Grid: 3 Left Flowers + Kawaii Bunny/Cat Bouquet + 3 Right Flowers -->
+            <div class="grid grid-cols-3 items-center gap-2 sm:gap-4 my-5 max-w-xl mx-auto">
+
+              <!-- Left 3 Interactive Flowers -->
+              <div class="flex flex-col items-center gap-3.5">
+                <button type="button" id="flower-btn-0" onclick="openFlowerModal(0)" class="spring-btn sway-flower relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-pink-50/90 hover:bg-pink-100 border-2 border-pink-200 shadow-sm flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-3xl sm:text-4xl">🌹</span>
+                  <span class="text-[10px] font-bold text-pink-600">Rose</span>
+                  <span id="flower-spark-0" class="hidden absolute -top-1.5 -right-1.5 text-sm">✨</span>
+                </button>
+
+                <button type="button" id="flower-btn-1" onclick="openFlowerModal(1)" style="animation-delay: 0.4s;" class="spring-btn sway-flower relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-amber-50/90 hover:bg-amber-100/80 border-2 border-pink-200 shadow-sm flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-3xl sm:text-4xl">🌻</span>
+                  <span class="text-[10px] font-bold text-amber-700">Sunflower</span>
+                  <span id="flower-spark-1" class="hidden absolute -top-1.5 -right-1.5 text-sm">✨</span>
+                </button>
+
+                <button type="button" id="flower-btn-2" onclick="openFlowerModal(2)" style="animation-delay: 0.8s;" class="spring-btn sway-flower relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-rose-50/90 hover:bg-rose-100 border-2 border-pink-200 shadow-sm flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-3xl sm:text-4xl">🌷</span>
+                  <span class="text-[10px] font-bold text-rose-600">Tulip</span>
+                  <span id="flower-spark-2" class="hidden absolute -top-1.5 -right-1.5 text-sm">✨</span>
+                </button>
+              </div>
+
+              <!-- Center: Adorable Kawaii Bunny & Cat Holding Pastel Bouquet SVG -->
+              <div class="flex flex-col items-center justify-center">
+                <div class="w-36 h-44 sm:w-44 sm:h-52 float-anim flex items-center justify-center">
+                  <svg viewBox="0 0 180 215" class="w-full h-full drop-shadow-md">
+                    <!-- Long Bunny Ears with Pink Inner -->
+                    <ellipse cx="66" cy="36" rx="12" ry="30" transform="rotate(-12 66 36)" fill="#ffffff" stroke="#f472b6" stroke-width="3" />
+                    <ellipse cx="66" cy="36" rx="6" ry="20" transform="rotate(-12 66 36)" fill="#fbcfe8" />
+                    <ellipse cx="114" cy="36" rx="12" ry="30" transform="rotate(12 114 36)" fill="#ffffff" stroke="#f472b6" stroke-width="3" />
+                    <ellipse cx="114" cy="36" rx="6" ry="20" transform="rotate(12 114 36)" fill="#fbcfe8" />
+
+                    <!-- Ribbon Bow on Ear -->
+                    <circle cx="122" cy="56" r="5" fill="#ec4899" />
+                    <ellipse cx="114" cy="53" rx="7" ry="4" transform="rotate(-20 114 53)" fill="#f472b6" />
+                    <ellipse cx="130" cy="59" rx="7" ry="4" transform="rotate(-20 130 59)" fill="#f472b6" />
+
+                    <!-- Bunny Body -->
+                    <ellipse cx="90" cy="156" rx="44" ry="45" fill="#ffffff" stroke="#f472b6" stroke-width="3" />
+                    <!-- Bunny Head -->
+                    <ellipse cx="90" cy="92" rx="50" ry="42" fill="#ffffff" stroke="#f472b6" stroke-width="3" />
+
+                    <!-- Happy Eyes & Rosy Cheeks -->
+                    <path d="M65 88 Q71 80 77 88" fill="none" stroke="#831843" stroke-width="3" stroke-linecap="round" />
+                    <path d="M103 88 Q109 80 115 88" fill="none" stroke="#831843" stroke-width="3" stroke-linecap="round" />
+                    <ellipse cx="60" cy="98" rx="7" ry="4" fill="#fda4af" opacity="0.75" />
+                    <ellipse cx="120" cy="98" rx="7" ry="4" fill="#fda4af" opacity="0.75" />
+                    <!-- Cute Nose & Smile -->
+                    <ellipse cx="90" cy="96" rx="4" ry="3" fill="#fb7185" />
+                    <path d="M84 102 Q90 108 96 102" fill="none" stroke="#831843" stroke-width="2.5" stroke-linecap="round" />
+
+                    <!-- Pastel Bouquet Stems & Blooms -->
+                    <line x1="90" y1="170" x2="72" y2="132" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" />
+                    <line x1="90" y1="170" x2="90" y2="125" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" />
+                    <line x1="90" y1="170" x2="108" y2="132" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" />
+
+                    <circle cx="72" cy="130" r="10" fill="#fb7185" />
+                    <circle cx="72" cy="130" r="4" fill="#fef08a" />
+                    <circle cx="90" cy="123" r="11" fill="#ec4899" />
+                    <circle cx="90" cy="123" r="4" fill="#fef08a" />
+                    <circle cx="108" cy="130" r="10" fill="#c084fc" />
+                    <circle cx="108" cy="130" r="4" fill="#fef08a" />
+
+                    <!-- Bouquet Cone Wrap -->
+                    <polygon points="70,145 110,145 90,180" fill="#fbcfe8" stroke="#f472b6" stroke-width="2" />
+                    <!-- Bunny Paws -->
+                    <ellipse cx="72" cy="150" rx="11" ry="8" fill="#ffffff" stroke="#f472b6" stroke-width="2.5" />
+                    <ellipse cx="108" cy="150" rx="11" ry="8" fill="#ffffff" stroke="#f472b6" stroke-width="2.5" />
+                  </svg>
+                </div>
+                <span class="font-bn text-xs font-bold text-pink-600 bg-pink-100/80 px-3 py-1 rounded-full border border-pink-200">
+                  রিমির জন্য ফুলের তোড়া 💐
+                </span>
+              </div>
+
+              <!-- Right 3 Interactive Flowers -->
+              <div class="flex flex-col items-center gap-3.5">
+                <button type="button" id="flower-btn-3" onclick="openFlowerModal(3)" style="animation-delay: 0.2s;" class="spring-btn sway-flower relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-pink-50/90 hover:bg-pink-100 border-2 border-pink-200 shadow-sm flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-3xl sm:text-4xl">🌸</span>
+                  <span class="text-[10px] font-bold text-pink-600">Blossom</span>
+                  <span id="flower-spark-3" class="hidden absolute -top-1.5 -right-1.5 text-sm">✨</span>
+                </button>
+
+                <button type="button" id="flower-btn-4" onclick="openFlowerModal(4)" style="animation-delay: 0.6s;" class="spring-btn sway-flower relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-purple-50/90 hover:bg-purple-100/80 border-2 border-pink-200 shadow-sm flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-3xl sm:text-4xl">🪻</span>
+                  <span class="text-[10px] font-bold text-purple-600">Lavender</span>
+                  <span id="flower-spark-4" class="hidden absolute -top-1.5 -right-1.5 text-sm">✨</span>
+                </button>
+
+                <button type="button" id="flower-btn-5" onclick="openFlowerModal(5)" style="animation-delay: 1s;" class="spring-btn sway-flower relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-yellow-50/90 hover:bg-yellow-100/80 border-2 border-pink-200 shadow-sm flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-3xl sm:text-4xl">🌼</span>
+                  <span class="text-[10px] font-bold text-amber-600">Daisy</span>
+                  <span id="flower-spark-5" class="hidden absolute -top-1.5 -right-1.5 text-sm">✨</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- -----------------------------------------------------
+             SURPRISE 2: "Songs That Remind Me Of You" (VINYL TURNTABLE)
+             ----------------------------------------------------- -->
+        <section id="slide-2" class="hidden screen-enter boutique-card w-full rounded-[2.4rem] p-4 sm:p-6">
+          <div class="lace-inner p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <button type="button" onclick="backToHub()" class="spring-btn text-xs font-bold text-pink-600 bg-pink-100 hover:bg-pink-200 px-3 py-1 rounded-full cursor-pointer">
+                🎁 All Surprises
+              </button>
+              <span class="px-3 py-0.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold">
+                Vintage Turntable 🎶
+              </span>
+            </div>
+
+            <div class="text-center mb-5">
+              <h2 class="font-en-serif font-bold text-2xl sm:text-3xl text-pink-600">
+                Songs That Remind Me Of You
+              </h2>
+              <p class="font-bn text-xs sm:text-sm text-pink-700/80">
+                পছন্দের মুড বেছে নিয়ে ভিনাইল রেকর্ডটি চালিয়ে দাও ✨
+              </p>
+            </div>
+
+            <!-- 3 Selectable Mood Tracks -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+              <button type="button" onclick="selectTrack(0)" id="track-btn-0" class="spring-btn px-3.5 py-1.5 rounded-full bg-pink-500 text-white text-xs font-bold shadow-sm cursor-pointer">
+                🌸 Sweet Smile
+              </button>
+              <button type="button" onclick="selectTrack(1)" id="track-btn-1" class="spring-btn px-3.5 py-1.5 rounded-full bg-pink-100 text-pink-700 hover:bg-pink-200 text-xs font-bold cursor-pointer">
+                🌅 Golden Sunset
+              </button>
+              <button type="button" onclick="selectTrack(2)" id="track-btn-2" class="spring-btn px-3.5 py-1.5 rounded-full bg-pink-100 text-pink-700 hover:bg-pink-200 text-xs font-bold cursor-pointer">
+                🎂 Birthday Magic
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+
+              <!-- Left: Vintage Pastel-Pink Turntable with Rimi's Photo as Spinning Vinyl Center -->
+              <div class="md:col-span-6 flex flex-col items-center">
+                <div class="relative w-60 h-56 sm:w-68 sm:h-64 bg-gradient-to-br from-pink-200 via-rose-100 to-pink-200 rounded-[2rem] p-4 border-4 border-white shadow-xl flex items-center justify-center">
+                  <!-- Decorative Turntable Corner Screws -->
+                  <span class="absolute top-2.5 left-3 w-2 h-2 rounded-full bg-pink-400/60"></span>
+                  <span class="absolute bottom-2.5 left-3 w-2 h-2 rounded-full bg-pink-400/60"></span>
+                  <span class="absolute bottom-2.5 right-3 w-2 h-2 rounded-full bg-pink-400/60"></span>
+
+                  <!-- Spinning Black Vinyl Record -->
+                  <div
+                    id="vinyl-disc"
+                    onclick="toggleAudio()"
+                    title="প্লে / পজ করতে ক্লিক করো"
+                    class="vinyl-spinning vinyl-paused w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-neutral-900 border-4 border-neutral-800 shadow-2xl flex items-center justify-center relative cursor-pointer"
+                  >
+                    <!-- Vinyl Grooves -->
+                    <div class="w-[86%] h-[86%] rounded-full border border-neutral-700/80 flex items-center justify-center">
+                      <div class="w-[72%] h-[72%] rounded-full border border-neutral-700/80 flex items-center justify-center">
+                        <!-- Rimi's Photo as Vinyl Center Label -->
+                        <div class="w-20 h-20 sm:w-22 sm:h-22 rounded-full overflow-hidden border-4 border-pink-300 relative shadow-inner">
+                          <img
+                            src="1000126182_2.jpg"
+                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/fbcfe8/9d174d?text=Rimi';"
+                            alt="Rimi Vinyl Label"
+                            class="w-full h-full object-cover object-top"
+                          />
+                          <!-- Center Spindle Hole -->
+                          <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-3.5 h-3.5 rounded-full bg-neutral-900 border-2 border-white"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Vintage Tonearm SVG -->
+                  <svg id="turntable-tonearm" viewBox="0 0 100 140" class="tonearm pointer-events-none absolute -top-1 right-1 w-24 h-36 drop-shadow-md">
+                    <!-- Pivot Base -->
+                    <circle cx="80" cy="24" r="14" fill="#ffffff" stroke="#ec4899" stroke-width="3" />
+                    <circle cx="80" cy="24" r="6" fill="#f472b6" />
+                    <!-- Arm Rod -->
+                    <path d="M80 24 L62 96 L48 114" fill="none" stroke="#fdf2f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M80 24 L62 96 L48 114" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Stylus Cartridge -->
+                    <rect x="40" y="108" width="12" height="16" rx="3" transform="rotate(28 46 116)" fill="#db2777" />
+                  </svg>
+                </div>
+
+                <!-- Turntable Play / Pause Control -->
+                <div class="mt-4 flex items-center gap-3">
+                  <button
+                    type="button"
+                    onclick="toggleAudio()"
+                    id="turntable-play-btn"
+                    class="spring-btn px-5 py-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-pink-300/60 flex items-center gap-2 cursor-pointer"
+                  >
+                    <span id="turntable-play-icon">▶</span>
+                    <span id="turntable-play-text">Play Vinyl</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: Glowing Synchronized Lyric Card -->
+              <div class="md:col-span-6 flex flex-col justify-center space-y-4">
+                <div class="bg-gradient-to-br from-rose-500 via-pink-500 to-pink-600 text-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-pink-300/50 border-2 border-pink-200 relative overflow-hidden">
+                  <div class="flex items-center justify-between mb-3">
+                    <span id="active-track-badge" class="px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-bold tracking-wider uppercase">
+                      🌸 Sweet Smile
+                    </span>
+                    <span class="text-lg">🎼</span>
+                  </div>
+
+                  <div class="min-h-[92px] flex flex-col justify-center space-y-1.5">
+                    <p id="lyric-bn" class="font-bn text-lg sm:text-xl font-bold leading-snug">
+                      "তোমার প্রাণখোলা হাসিতেই যেন লুকিয়ে আছে পৃথিবীর সব সুখ..."
+                    </p>
+                    <p id="lyric-en" class="font-en-serif italic text-xs sm:text-sm text-pink-100">
+                      "Your radiant smile brightens every moment around you."
+                    </p>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-pink-100">
+                    <span>Dedicated to রিমি</span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="prevLyric()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center cursor-pointer">‹</button>
+                      <button type="button" onclick="nextLyric()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center cursor-pointer">›</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cute Cat Music Note Sticker -->
+                <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-3 flex items-center gap-3">
+                  <span class="text-2xl">🐱</span>
+                  <p class="font-bn text-xs text-pink-700 leading-relaxed">
+                    গোধূলির স্নিগ্ধ আলোর মতোই সুন্দর ও সুরেলা হোক তোমার জীবনের প্রতিটি অধ্যায়।
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- -----------------------------------------------------
+             SURPRISE 3: "A Special Letter For রিমি" (ENVELOPE + CANDLE)
+             ----------------------------------------------------- -->
+        <section id="slide-3" class="hidden screen-enter boutique-card w-full rounded-[2.4rem] p-4 sm:p-6 text-center">
+          <div class="lace-inner p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <button type="button" onclick="backToHub()" class="spring-btn text-xs font-bold text-pink-600 bg-pink-100 hover:bg-pink-200 px-3 py-1 rounded-full cursor-pointer">
+                🎁 All Surprises
+              </button>
+              <button type="button" onclick="replayAll()" class="spring-btn text-xs font-bold text-rose-600 bg-rose-100 hover:bg-rose-200 px-3 py-1 rounded-full cursor-pointer">
+                ↻ Replay All
+              </button>
+            </div>
+
+            <h2 class="font-en-serif font-bold text-2xl sm:text-3xl text-pink-600 mb-1">
+              A Special Letter For রিমি
+            </h2>
+
+            <!-- CLOSED WAX-SEALED ENVELOPE VIEW -->
+            <div id="letter-closed-view" class="py-5 flex flex-col items-center">
+              <p class="font-bn text-xs sm:text-sm text-pink-700/80 mb-4">
+                খামের সিলমোহরে ক্লিক করে ভেতরের চিঠিটি খোলো 💌
+              </p>
+
+              <div onclick="openStationeryLetter()" class="spring-btn relative w-72 sm:w-80 pt-10 cursor-pointer group">
+                <!-- Cute Peeking Bear Sticker -->
+                <div class="w-24 h-16 mx-auto -mb-3 relative z-10">
+                  <svg viewBox="0 0 120 80" class="w-full h-full">
+                    <circle cx="34" cy="28" r="13" fill="#fde68a" stroke="#f472b6" stroke-width="2.5" />
+                    <circle cx="86" cy="28" r="13" fill="#fde68a" stroke="#f472b6" stroke-width="2.5" />
+                    <path d="M24 72 C24 32, 96 32, 96 72 Z" fill="#fef3c7" stroke="#f472b6" stroke-width="2.5" />
+                    <circle cx="46" cy="52" r="3" fill="#78350f" />
+                    <circle cx="74" cy="52" r="3" fill="#78350f" />
+                    <ellipse cx="38" cy="58" rx="5" ry="3" fill="#fda4af" />
+                    <ellipse cx="82" cy="58" rx="5" ry="3" fill="#fda4af" />
+                    <circle cx="60" cy="56" r="2.5" fill="#78350f" />
+                    <ellipse cx="38" cy="70" rx="8" ry="5" fill="#fef3c7" stroke="#f472b6" stroke-width="2" />
+                    <ellipse cx="82" cy="70" rx="8" ry="5" fill="#fef3c7" stroke="#f472b6" stroke-width="2" />
+                  </svg>
+                </div>
+
+                <!-- Pastel Pink Envelope Body -->
+                <div class="relative z-20 bg-gradient-to-b from-pink-100 via-rose-50 to-white border-4 border-pink-300 rounded-3xl p-7 shadow-xl">
+                  <!-- Envelope Flap Triangle Visual -->
+                  <div class="border-b-2 border-dashed border-pink-300 pb-4 mb-4">
+                    <span class="text-[11px] uppercase tracking-[0.2em] text-pink-400 font-bold">
+                      Handcrafted Birthday Note
+                    </span>
+                  </div>
+
+                  <!-- Heart Wax Seal -->
+                  <div class="w-12 h-12 mx-auto -mt-10 mb-2 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 border-4 border-pink-100 shadow-md flex items-center justify-center text-white text-lg group-hover:scale-110 transition-transform">
+                    ♥
+                  </div>
+
+                  <p class="font-bn-script text-3xl text-pink-600">
+                    প্রিয় রিমির জন্য
+                  </p>
+                  <p class="text-xs text-pink-400 font-semibold mt-1">
+                    Tap to break the wax seal ✨
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- OPENED TEXTURED CREAM STATIONERY LETTER + INTERACTIVE CANDLE -->
+            <div id="letter-opened-view" class="hidden screen-enter mt-3 space-y-5 max-w-2xl mx-auto">
+              <!-- Textured Cream Stationery Paper -->
+              <div class="relative bg-[#fffdf9] border-2 border-pink-200 rounded-3xl p-6 sm:p-8 text-left shadow-lg">
+                <span class="absolute -top-3 -left-2 text-2xl">🌸</span>
+                <span class="absolute -top-3 -right-2 text-2xl">🧸</span>
+                <span class="absolute -bottom-3 -left-2 text-2xl">🎀</span>
+                <span class="absolute -bottom-3 -right-2 text-2xl">💖</span>
+
+                <div class="flex items-center justify-between border-b border-pink-100 pb-3 mb-4">
+                  <h3 class="font-bn font-bold text-2xl text-pink-600">
+                    প্রিয় রিমি,
+                  </h3>
+                  <span class="font-en-serif italic text-xs sm:text-sm text-pink-400">
+                    Happy Birthday ✨
+                  </span>
+                </div>
+
+                <div class="space-y-3.5 font-bn text-sm sm:text-base text-stone-700 leading-relaxed">
+                  <p>
+                    শুভ জন্মদিন! আজকের এই সুন্দর ও বিশেষ দিনটিতে তোমার জন্য রইল অনেক অনেক ভালোবাসা এবং আন্তরিক শুভকামনা।
+                  </p>
+                  <p>
+                    গোধূলির আলোয় তোমার এই প্রাণখোলা হাসিটা যেমন স্নিগ্ধ ও মনোরম, বাস্তবেও যেন সারাজীবন ঠিক এভাবেই হাসিখুশি ও আনন্দময় থাকো। তোমার প্রতিটি দিন হোক নতুন আশায় আর সাফল্যে ভরা।
+                  </p>
+                  <p>
+                    সবসময় সুস্থ থেকো, ভালো থেকো, আর তোমার মনের সব সুন্দর স্বপ্নগুলো যেন একে একে পূরণ হয়—এই কামনাই করি। 🌷
+                  </p>
+                </div>
+
+                <div class="mt-6 pt-3 border-t border-pink-100 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs text-pink-400 font-semibold">With warmest wishes,</p>
+                    <p class="font-bn font-bold text-lg text-pink-600">শুভকামনাসহ 💖</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="closeStationeryLetter()"
+                    class="spring-btn px-4 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold cursor-pointer"
+                  >
+                    Fold Envelope
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Mini Birthday Cake & Candle Blowing Section -->
+              <div class="bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50/70 border-2 border-pink-200 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <!-- Animated Cute Birthday Cake & Candle SVG -->
+                  <div class="w-20 h-20 shrink-0 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                      <!-- Smoke Puffs (Shown when blown out) -->
+                      <g id="candle-smoke" class="hidden">
+                        <circle cx="50" cy="20" r="3" fill="#cbd5e1" class="smoke-puff" />
+                        <circle cx="53" cy="14" r="4" fill="#e2e8f0" class="smoke-puff" style="animation-delay: 0.2s;" />
+                      </g>
+                      <!-- Lit Flame -->
+                      <g id="candle-flame-group" class="candle-flame">
+                        <path d="M50 8 C56 17, 56 24, 50 26 C44 24, 44 17, 50 8 Z" fill="#f97316" />
+                        <path d="M50 13 C53 18, 53 23, 50 24 C47 23, 47 18, 50 13 Z" fill="#fef08a" />
+                      </g>
+                      <!-- Candle Stick -->
+                      <rect x="46" y="27" width="8" height="20" rx="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5" />
+                      <!-- Cake Top Frosting -->
+                      <rect x="22" y="47" width="56" height="16" rx="8" fill="#ffffff" stroke="#f472b6" stroke-width="2" />
+                      <!-- Cake Base -->
+                      <rect x="25" y="60" width="50" height="24" rx="6" fill="#f9a8d4" stroke="#ec4899" stroke-width="2" />
+                      <!-- Plate -->
+                      <ellipse cx="50" cy="86" rx="38" ry="5" fill="#fce7f3" stroke="#f472b6" stroke-width="1.5" />
+                    </svg>
+                  </div>
+
+                  <div class="text-left">
+                    <h4 id="wish-title" class="font-bn font-bold text-base text-pink-700">
+                      মনে মনে একটি উইশ করো, রিমি! ✨
+                    </h4>
+                    <p id="wish-subtitle" class="font-bn text-xs text-pink-600/80">
+                      নিচের বাটনে চেপে জন্মদিনের মোমবাতিটি নিভিয়ে দাও
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="blowBirthdayCandle()"
+                  id="blow-candle-btn"
+                  class="spring-btn shrink-0 px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bn font-bold text-xs sm:text-sm shadow-md shadow-pink-300/60 cursor-pointer"
+                >
+                  Make a Wish & Blow the Candle 🕯️
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Navigation Arrow -->
+        <button
+          type="button"
+          onclick="nextSlide()"
+          aria-label="Next Chapter"
+          class="spring-btn shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-pink-100 border-2 border-pink-300 text-pink-600 font-bold text-xl shadow-md flex items-center justify-center cursor-pointer"
+        >
+          ›
+        </button>
+      </div>
+
+      <!-- Slide Dot Indicators -->
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button type="button" onclick="openSlide(1)" id="dot-slide-1" aria-label="Slide 1" class="w-6 h-2.5 rounded-full bg-pink-500 transition-all cursor-pointer"></button>
+        <button type="button" onclick="openSlide(2)" id="dot-slide-2" aria-label="Slide 2" class="w-2.5 h-2.5 rounded-full bg-pink-300 transition-all cursor-pointer"></button>
+        <button type="button" onclick="openSlide(3)" id="dot-slide-3" aria-label="Slide 3" class="w-2.5 h-2.5 rounded-full bg-pink-300 transition-all cursor-pointer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING GLASSMORPHIC FLOWER NOTE MODAL (SURPRISE 1)
+       ========================================================= -->
+  <div id="flower-modal" onclick="closeFlowerModal()" class="hidden fixed inset-0 z-50 bg-pink-950/25 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="screen-enter bg-white/95 backdrop-blur-md border-2 border-pink-300 rounded-[2rem] p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl space-y-3 relative">
+      <span class="absolute top-3 right-4 text-lg animate-spin" style="animation-duration: 6s;">✨</span>
+      <div id="modal-flower-icon" class="text-5xl animate-bounce">🌹</div>
+      <span id="modal-flower-name" class="inline-block px-3 py-0.5 rounded-full bg-pink-100 text-pink-600 text-[11px] font-bold uppercase tracking-wider">
+        Rose
+      </span>
+      <p id="modal-note-bn" class="font-bn font-bold text-lg sm:text-xl text-pink-700 leading-snug pt-1">
+        তোমার হাসিটা সবসময় এমনই সুন্দর থাকুক, রিমি!
+      </p>
+      <p id="modal-note-en" class="font-en-serif italic text-xs sm:text-sm text-pink-400">
+        You make the world brighter just by smiling
+      </p>
+      <div class="pt-3">
+        <button
+          type="button"
+          onclick="closeFlowerModal()"
+          class="spring-btn px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold shadow-sm cursor-pointer"
+        >
+          Keep Blooming 🌸
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PERSISTENT FLOATING WAVEFORM AUDIO BAR (BOTTOM)
+       ========================================================= -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
+    <button
+      type="button"
+      onclick="toggleAudio()"
+      aria-label="Toggle Music Box Melody"
+      class="spring-btn bg-white/95 backdrop-blur-md hover:bg-pink-50 border-2 border-pink-300 rounded-full px-4 py-2 shadow-lg shadow-pink-300/40 flex items-center gap-3 cursor-pointer"
+    >
+      <span id="pill-play-icon" class="w-7 h-7 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs flex items-center justify-center font-bold shadow-sm">
+        ▶
+      </span>
+
+      <!-- Real Animated Sound-Wave Bars -->
+      <div id="waveform-bars" class="flex items-center gap-1 h-5">
+        <span class="wave-bar" style="animation-delay: 0.00s;"></span>
+        <span class="wave-bar" style="animation-delay: 0.12s;"></span>
+        <span class="wave-bar" style="animation-delay: 0.24s;"></span>
+        <span class="wave-bar" style="animation-delay: 0.36s;"></span>
+        <span class="wave-bar" style="animation-delay: 0.18s;"></span>
+        <span class="wave-bar" style="animation-delay: 0.30s;"></span>
+        <span class="wave-bar" style="animation-delay: 0.08s;"></span>
+        <span class="wave-bar" style="animation-delay: 0.22s;"></span>
+      </div>
+
+      <span id="pill-status-text" class="text-xs font-bold text-pink-700 pr-1">
+        Music Box
+      </span>
+    </button>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. AMBIENT CHERRY BLOSSOM PETALS & SPARKLES
+    // =========================================================
+    function initAmbientPetals() {
+      const layer = document.getElementById('ambient-layer');
+      const items = ['🌸', '✨', '🩷', '✿', '⋆'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('span');
+        el.className = 'petal-floater text-pink-300 text-sm sm:text-lg';
+        el.textContent = items[i % items.length];
+        el.style.left = (Math.random() * 94 + 2) + 'vw';
+        el.style.animationDuration = (11 + Math.random() * 9) + 's';
+        el.style.animationDelay = (Math.random() * 8) + 's';
+        layer.appendChild(el);
+      }
+    }
+
+    // =========================================================
+    // 2. NON-BLOCKING TOAST NOTIFICATION
+    // =========================================================
+    let toastTimer = null;
+    function showToast(text, icon = '🌸') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+
+      box.classList.remove('opacity-0', '-translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-3');
+      }, 2800);
+    }
+
+    // =========================================================
+    // 3. SECRET PASSCODE LOCK SCREEN LOGIC (PIN: 1234)
+    // =========================================================
+    const SECRET_CODE = '1234';
+    let enteredPin = '';
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll('.pin-dot');
+      dots.forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.classList.remove('bg-white/90', 'text-pink-300', 'border-pink-300');
+          dot.classList.add('bg-gradient-to-br', 'from-pink-500', 'to-rose-500', 'text-white', 'border-pink-500', 'scale-110', 'shadow-md');
+        } else {
+          dot.classList.add('bg-white/90', 'text-pink-300', 'border-pink-300');
+          dot.classList.remove('bg-gradient-to-br', 'from-pink-500', 'to-rose-500', 'text-white', 'border-pink-500', 'scale-110', 'shadow-md');
+        }
+      });
+    }
+
+    function pressDigit(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      updatePinDots();
+      playKalimbaTap(523.25 + enteredPin.length * 65);
+
+      if (enteredPin.length === 4) {
+        setTimeout(verifyPin, 220);
+      }
+    }
+
+    function backspacePin() {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    function resetAllPin() {
+      enteredPin = '';
+      updatePinDots();
+    }
+
+    function verifyPin() {
+      if (enteredPin === SECRET_CODE) {
+        document.getElementById('screen-lock').classList.add('hidden');
+        document.getElementById('unlocked-experience').classList.remove('hidden');
+        document.getElementById('screen-hub').classList.remove('hidden');
+        document.getElementById('slides-wrapper').classList.add('hidden');
+        firePastelConfetti();
+        showToast('সারপ্রাইজ আনলক হয়েছে, রিমি! 🎉', '✨');
+        if (!isMusicPlaying) {
+          startMelody();
+        }
+      } else {
+        const container = document.getElementById('keypad-container');
+        container.classList.remove('animate-shake');
+        void container.offsetWidth;
+        container.classList.add('animate-shake');
+        showToast('ভুল কোড! Hint: 1234 দিয়ে চেষ্টা করো 💕', '💡');
+        enteredPin = '';
+        updatePinDots();
+      }
+    }
+
+    function lockScreenAgain() {
+      enteredPin = '';
+      updatePinDots();
+      document.getElementById('unlocked-experience').classList.add('hidden');
+      document.getElementById('screen-lock').classList.remove('hidden');
+    }
+
+    function firePastelConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 90,
+          spread: 78,
+          origin: { y: 0.6 },
+          colors: ['#ec4899', '#fb7185', '#fbcfe8', '#fde68a', '#d946ef']
+        });
+      }
+    }
+
+    // =========================================================
+    // 4. HUB & 3 SURPRISE CHAPTER NAVIGATION
+    // =========================================================
+    let currentSlide = 1;
+    const openedGifts = new Set();
+
+    function openSlide(slideNum) {
+      currentSlide = slideNum;
+      openedGifts.add(slideNum);
+      const badge = document.getElementById('badge-gift-' + slideNum);
+      if (badge) badge.classList.remove('hidden');
+
+      document.getElementById('screen-hub').classList.add('hidden');
+      document.getElementById('slides-wrapper').classList.remove('hidden');
+
+      [1, 2, 3].forEach((n) => {
+        const slideEl = document.getElementById('slide-' + n);
+        const dotEl = document.getElementById('dot-slide-' + n);
+        if (n === slideNum) {
+          slideEl.classList.remove('hidden');
+          dotEl.classList.remove('w-2.5', 'bg-pink-300');
+          dotEl.classList.add('w-6', 'bg-pink-500');
+        } else {
+          slideEl.classList.add('hidden');
+          dotEl.classList.remove('w-6', 'bg-pink-500');
+          dotEl.classList.add('w-2.5', 'bg-pink-300');
+        }
+      });
+    }
+
+    function backToHub() {
+      document.getElementById('slides-wrapper').classList.add('hidden');
+      document.getElementById('screen-hub').classList.remove('hidden');
+    }
+
+    function nextSlide() {
+      openSlide(currentSlide >= 3 ? 1 : currentSlide + 1);
+    }
+
+    function prevSlide() {
+      openSlide(currentSlide <= 1 ? 3 : currentSlide - 1);
+    }
+
+    function replayAll() {
+      closeStationeryLetter();
+      resetCandle();
+      backToHub();
+      firePastelConfetti();
+      showToast('আবার শুরু থেকে দেখো, রিমি! 🎀', '✨');
+    }
+
+    // =========================================================
+    // 5. SURPRISE 1: INTERACTIVE FLOWER GARDEN & SPARKLES
+    // =========================================================
+    const flowerData = [
+      {
+        icon: '🌹',
+        name: 'Rose',
+        bn: 'গোলাপের মতোই সুন্দর ও স্নিগ্ধ হোক তোমার জীবন, রিমি!',
+        en: 'May your life always bloom with love and grace.'
+      },
+      {
+        icon: '🌻',
+        name: 'Sunflower',
+        bn: 'সূর্যমুখীর মতোই উজ্জ্বল আর প্রাণবন্ত থাকুক তোমার এই মিষ্টি হাসি',
+        en: 'Keep shining bright like golden sunshine every day.'
+      },
+      {
+        icon: '🌷',
+        name: 'Tulip',
+        bn: 'রিমির জন্য অনেক অনেক ভালোবাসা এবং জন্মদিনের উষ্ণ শুভেচ্ছা',
+        en: 'Sending you warm birthday wishes and endless joy.'
+      },
+      {
+        icon: '🌸',
+        name: 'Cherry Blossom',
+        bn: 'বসন্তের ফুলের মতোই আনন্দময় ও রঙিন হোক তোমার প্রতিটি দিন',
+        en: 'Every moment with your smile feels like spring.'
+      },
+      {
+        icon: '🪻',
+        name: 'Lavender',
+        bn: 'শান্তি, সুখ আর সাফল্যে ভরে উঠুক তোমার আগামী প্রতিটি বছর',
+        en: 'Wishing you calm, happiness, and dreams come true.'
+      },
+      {
+        icon: '🌼',
+        name: 'Daisy',
+        bn: 'শুভ জন্মদিন রিমি! তুমি সবসময় সেরাটা ডিজার্ভ করো',
+        en: 'Happy Birthday to someone truly wonderful!'
+      }
+    ];
+
+    const bloomedSet = new Set();
+
+    function openFlowerModal(idx) {
+      const item = flowerData[idx];
+      bloomedSet.add(idx);
+      document.getElementById('bloom-counter').textContent = bloomedSet.size;
+      document.getElementById('flower-spark-' + idx).classList.remove('hidden');
+      document.getElementById('flower-btn-' + idx).classList.add('ring-2', 'ring-pink-400', 'bg-white');
+
+      document.getElementById('modal-flower-icon').textContent = item.icon;
+      document.getElementById('modal-flower-name').textContent = item.name;
+      document.getElementById('modal-note-bn').textContent = item.bn;
+      document.getElementById('modal-note-en').textContent = item.en;
+      document.getElementById('flower-modal').classList.remove('hidden');
+
+      playKalimbaTap(659.25);
+
+      if (bloomedSet.size === 6) {
+        firePastelConfetti();
+      }
+    }
+
+    function closeFlowerModal() {
+      document.getElementById('flower-modal').classList.add('hidden');
+    }
+
+    // =========================================================
+    // 6. SURPRISE 2: VINYL TURNTABLE & 3 MOOD TRACKS
+    // =========================================================
+    const tracks = [
+      {
+        badge: '🌸 Sweet Smile',
+        lines: [
+          {
+            bn: '"তোমার প্রাণখোলা হাসিতেই যেন লুকিয়ে আছে পৃথিবীর সব সুখ..."',
+            en: '"Your radiant smile brightens every moment around you."'
+          },
+          {
+            bn: '"ফুলের মতোই পবিত্র আর সুন্দর হোক তোমার প্রতিটি সকাল..."',
+            en: '"May every morning bring fresh joy to your heart."'
+          }
+        ]
+      },
+      {
+        badge: '🌅 Golden Sunset',
+        lines: [
+          {
+            bn: '"গোধূলির সোনালি আলোয় তোমার ছবিটা যেন এক জীবন্ত কবিতা..."',
+            en: '"Like a warm sunset sky, your presence brings pure peace."'
+          },
+          {
+            bn: '"সবসময় এমনই হাসিখুশি আর প্রাণবন্ত থেকো, রিমি..."',
+            en: '"Stay cheerful, bright, and wonderful forever."'
+          }
+        ]
+      },
+      {
+        badge: '🎂 Birthday Magic',
+        lines: [
+          {
+            bn: '"শুভ জন্মদিন রিমি! আজকের সব আনন্দ শুধুই তোমার জন্য..."',
+            en: '"Happy Birthday Rimi! Today the whole world celebrates you."'
+          },
+          {
+            bn: '"তোমার মনের সব সুন্দর স্বপ্নগুলো যেন সত্যি হয়ে ধরা দেয়..."',
+            en: '"May every wish you make tonight come true."'
+          }
+        ]
+      }
+    ];
+
+    let activeTrackIdx = 0;
+    let activeLineIdx = 0;
+
+    function renderTrackLyric() {
+      const track = tracks[activeTrackIdx];
+      const line = track.lines[activeLineIdx];
+      document.getElementById('active-track-badge').textContent = track.badge;
+      document.getElementById('lyric-bn').textContent = line.bn;
+      document.getElementById('lyric-en').textContent = line.en;
+    }
+
+    function selectTrack(idx) {
+      activeTrackIdx = idx;
+      activeLineIdx = 0;
+      renderTrackLyric();
+
+      [0, 1, 2].forEach((i) => {
+        const btn = document.getElementById('track-btn-' + i);
+        if (i === idx) {
+          btn.classList.remove('bg-pink-100', 'text-pink-700');
+          btn.classList.add('bg-pink-500', 'text-white', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-pink-500', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-pink-100', 'text-pink-700');
+        }
+      });
+
+      if (!isMusicPlaying) {
+        startMelody();
+      }
+    }
+
+    function nextLyric() {
+      const len = tracks[activeTrackIdx].lines.length;
+      activeLineIdx = (activeLineIdx + 1) % len;
+      renderTrackLyric();
+    }
+
+    function prevLyric() {
+      const len = tracks[activeTrackIdx].lines.length;
+      activeLineIdx = (activeLineIdx - 1 + len) % len;
+      renderTrackLyric();
+    }
+
+    setInterval(() => {
+      if (isMusicPlaying) {
+        nextLyric();
+      }
+    }, 4000);
+
+    // =========================================================
+    // 7. SURPRISE 3: STATIONERY LETTER & CANDLE BLOWING
+    // =========================================================
+    let candleBlown = false;
+
+    function openStationeryLetter() {
+      document.getElementById('letter-closed-view').classList.add('hidden');
+      document.getElementById('letter-opened-view').classList.remove('hidden');
+      firePastelConfetti();
+    }
+
+    function closeStationeryLetter() {
+      document.getElementById('letter-opened-view').classList.add('hidden');
+      document.getElementById('letter-closed-view').classList.remove('hidden');
+    }
+
+    function blowBirthdayCandle() {
+      if (candleBlown) {
+        resetCandle();
+        return;
+      }
+      candleBlown = true;
+      document.getElementById('candle-flame-group').classList.add('hidden');
+      document.getElementById('candle-smoke').classList.remove('hidden');
+      document.getElementById('wish-title').textContent = 'তোমার সব উইশ পূরণ হোক, রিমি! 🎉';
+      document.getElementById('wish-subtitle').textContent = 'শুভ জন্মদিন! সবসময় ভালো থেকো 💖';
+      document.getElementById('blow-candle-btn').textContent = 'Relight Candle ✨';
+      firePastelConfetti();
+      showToast('হ্যাপি বার্থডে রিমি! 🎂✨', '🎉');
+    }
+
+    function resetCandle() {
+      candleBlown = false;
+      document.getElementById('candle-flame-group').classList.remove('hidden');
+      document.getElementById('candle-smoke').classList.add('hidden');
+      document.getElementById('wish-title').textContent = 'মনে মনে একটি উইশ করো, রিমি! ✨';
+      document.getElementById('wish-subtitle').textContent = 'নিচের বাটনে চেপে জন্মদিনের মোমবাতিটি নিভিয়ে দাও';
+      document.getElementById('blow-candle-btn').textContent = 'Make a Wish & Blow the Candle 🕯️';
+    }
+
+    // =========================================================
+    // 8. WEB AUDIO API MUSIC-BOX / KALIMBA MELODY SYNTHESIZER
+    // =========================================================
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let melodyLoopTimer = null;
+
+    // Gentle Happy Birthday Music-Box Melody
+    const melodySequence = [
+      { f: 261.63, d: 0.32 }, { f: 261.63, d: 0.18 }, { f: 293.66, d: 0.48 }, { f: 261.63, d: 0.48 }, { f: 349.23, d: 0.48 }, { f: 329.63, d: 0.85 },
+      { f: 261.63, d: 0.32 }, { f: 261.63, d: 0.18 }, { f: 293.66, d: 0.48 }, { f: 261.63, d: 0.48 }, { f: 392.00, d: 0.48 }, { f: 349.23, d: 0.85 },
+      { f: 261.63, d: 0.32 }, { f: 261.63, d: 0.18 }, { f: 523.25, d: 0.48 }, { f: 440.00, d: 0.48 }, { f: 349.23, d: 0.48 }, { f: 329.63, d: 0.48 }, { f: 293.66, d: 0.85 },
+      { f: 466.16, d: 0.32 }, { f: 466.16, d: 0.18 }, { f: 440.00, d: 0.48 }, { f: 349.23, d: 0.48 }, { f: 392.00, d: 0.48 }, { f: 349.23, d: 0.95 }
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playKalimbaTap(freq = 587.33) {
+      try {
+        ensureAudioContext();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.17);
+      } catch (e) {}
+    }
+
+    function scheduleMelodyPass() {
+      if (!isMusicPlaying) return;
+      ensureAudioContext();
+      let t = audioCtx.currentTime + 0.05;
+
+      melodySequence.forEach((note) => {
+        // Warm Kalimba/Music-Box fundamental + soft harmonic overtone
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(note.f, t);
+
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(note.f * 2, t);
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.11, t + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + note.d + 0.12);
+
+        osc.connect(gain);
+        overtone.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(t);
+        overtone.start(t);
+        osc.stop(t + note.d + 0.14);
+        overtone.stop(t + note.d + 0.14);
+
+        t += note.d + 0.06;
+      });
+
+      const loopMs = (t - audioCtx.currentTime) * 1000 + 450;
+      melodyLoopTimer = setTimeout(() => {
+        if (isMusicPlaying) scheduleMelodyPass();
+      }, loopMs);
+    }
+
+    function syncAudioUI() {
+      const wave = document.getElementById('waveform-bars');
+      const pillIcon = document.getElementById('pill-play-icon');
+      const pillText = document.getElementById('pill-status-text');
+      const headerIcon = document.getElementById('header-sound-icon');
+      const headerLabel = document.getElementById('header-sound-label');
+      const vinyl = document.getElementById('vinyl-disc');
+      const tonearm = document.getElementById('turntable-tonearm');
+      const ttIcon = document.getElementById('turntable-play-icon');
+      const ttText = document.getElementById('turntable-play-text');
+
+      if (isMusicPlaying) {
+        wave.classList.add('wave-playing');
+        pillIcon.textContent = '❚❚';
+        pillText.textContent = 'Playing';
+        if (headerIcon) headerIcon.textContent = '🎶';
+        if (headerLabel) headerLabel.textContent = 'Music On';
+        if (vinyl) vinyl.classList.remove('vinyl-paused');
+        if (tonearm) tonearm.classList.add('tonearm-playing');
+        if (ttIcon) ttIcon.textContent = '❚❚';
+        if (ttText) ttText.textContent = 'Pause Vinyl';
+      } else {
+        wave.classList.remove('wave-playing');
+        pillIcon.textContent = '▶';
+        pillText.textContent = 'Music Box';
+        if (headerIcon) headerIcon.textContent = '🔇';
+        if (headerLabel) headerLabel.textContent = 'Music Off';
+        if (vinyl) vinyl.classList.add('vinyl-paused');
+        if (tonearm) tonearm.classList.remove('tonearm-playing');
+        if (ttIcon) ttIcon.textContent = '▶';
+        if (ttText) ttText.textContent = 'Play Vinyl';
+      }
+    }
+
+    function startMelody() {
+      if (isMusicPlaying) return;
+      isMusicPlaying = true;
+      syncAudioUI();
+      scheduleMelodyPass();
+    }
+
+    function stopMelody() {
+      isMusicPlaying = false;
+      clearTimeout(melodyLoopTimer);
+      syncAudioUI();
+    }
+
+    function toggleAudio() {
+      if (isMusicPlaying) {
+        stopMelody();
+      } else {
+        startMelody();
+      }
+    }
+
+    // Initialize on Window Load
+    window.onload = function () {
+      initAmbientPetals();
+    };
+  </script>
+</body>
+</html>
